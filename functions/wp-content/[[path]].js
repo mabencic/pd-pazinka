@@ -20,6 +20,8 @@ function trazi(p) {
     if (a !== p && (slike[a] || adrese[a])) return slike[a] || adrese[a];
   }
   if (p.startsWith('/wp-content/uploads/photo-gallery/')) return '/fotogalerija/';
+  // stare mape WordPressa (npr. /wp-content/uploads/3d-flip-book/cache/) i adrese sa zvjezdicom: na početnu
+  if (p.endsWith('/') || p.includes('*')) return '/';
   return null;
 }
 
