@@ -127,7 +127,7 @@ collections:
         label_singular: fotografija
         widget: list
         required: false
-        field: { name: src, label: Fotografija, widget: image, media_folder: images/objave, public_folder: /images/objave }
+        field: { name: src, label: Fotografija, widget: image, media_folder: /images/objave, public_folder: /images/objave }
         hint: Prikazuju se ispod teksta; klikom se otvaraju preko cijelog ekrana.
       - name: attachments
         label: Prilozi (dokumenti)
@@ -137,7 +137,7 @@ collections:
         summary: "{{title}}"
         fields:
           - { name: title, label: Naziv, widget: string }
-          - { name: file, label: Datoteka, widget: file, media_folder: dokumenti/prilozi, public_folder: /dokumenti/prilozi }
+          - { name: file, label: Datoteka, widget: file, media_folder: /dokumenti/prilozi, public_folder: /dokumenti/prilozi }
       - name: art
         label: Ilustracija (ako nema fotografije)
         widget: select
@@ -280,7 +280,7 @@ collections:
                 summary: "{{title}}"
                 fields:
                   - { name: title, label: Naziv, widget: string }
-                  - { name: file, label: Datoteka, widget: file, media_folder: dokumenti/drustvo, public_folder: /dokumenti/drustvo }
+                  - { name: file, label: Datoteka, widget: file, media_folder: /dokumenti/drustvo, public_folder: /dokumenti/drustvo }
 
       # ---------------------------------------------------- Fotogalerija
       - name: fotogalerija
@@ -294,7 +294,7 @@ collections:
             label: Fotografije
             label_singular: fotografija
             widget: list
-            field: { name: src, label: Fotografija, widget: image, media_folder: images/galerija, public_folder: /images/galerija }
+            field: { name: src, label: Fotografija, widget: image, media_folder: /images/galerija, public_folder: /images/galerija }
 
       # ---------------------------------------------------- Edukacije
       - name: edukacije
@@ -332,8 +332,8 @@ collections:
             fields:
               - { name: title, label: Naslov, widget: string }
               - { name: text, label: Tekst, widget: text }
-          - { name: formPdf, label: Pristupnica (PDF), widget: file, required: false, media_folder: dokumenti, public_folder: /dokumenti, accept: .pdf, hint: "Gumb za preuzimanje na stranici Članstvo." }
-          - { name: formDoc, label: Pristupnica (Word), widget: file, required: false, media_folder: dokumenti, public_folder: /dokumenti, accept: ".doc,.docx" }
+          - { name: formPdf, label: Pristupnica (PDF), widget: file, required: false, media_folder: /dokumenti, public_folder: /dokumenti, accept: .pdf, hint: "Gumb za preuzimanje na stranici Članstvo." }
+          - { name: formDoc, label: Pristupnica (Word), widget: file, required: false, media_folder: /dokumenti, public_folder: /dokumenti, accept: ".doc,.docx" }
           - { name: categoriesTitle, label: Naslov članarine, widget: string, hint: "Npr. Članarina za 2027." }
           - { name: categoriesNote, label: Napomena uz članarinu, widget: string, required: false }
           - name: categories
@@ -446,7 +446,7 @@ collections:
                 summary: "{{title}}"
                 fields:
                   - { name: title, label: Naziv, widget: string }
-                  - { name: file, label: Datoteka, widget: file, media_folder: dokumenti/odsjeci, public_folder: /dokumenti/odsjeci }
+                  - { name: file, label: Datoteka, widget: file, media_folder: /dokumenti/odsjeci, public_folder: /dokumenti/odsjeci }
 
       # ---------------------------------------------------- Osnovni podaci
       - name: site

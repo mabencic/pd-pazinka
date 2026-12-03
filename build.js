@@ -20,7 +20,16 @@ const readDir = (dir) => {
 
 const site = readJson('site.json');
 const hikesAll = readDir('pohodi').map(({ slug, ...h }) => h).sort((a, b) => a.date.localeCompare(b.date));
-const posts = readDir('objave').sort((a, b) => b.date.localeCompare(a.date) || String(b.time || '').localeCompare(String(a.time || '')) || b.slug.localeCompare(a.slug));
+// Putanje slika i priloga iz CMS-a: dodaj početnu kosu crtu ako nedostaje i upozori na datoteke koje ne postoje
+const fixPath = (x) => (typeof x === 'string' && x && !/^(https?:)?\/\//.test(x) && !x.startsWith('/') ? '/' + x : x);
+const checkFile = (x, where) => { if (typeof x === 'string' && x.startsWith('/') && !fs.existsSync(path.join(__dirname, decodeURI(x)))) console.warn(`Upozorenje: ne postoji ${x} (${where})`); };
+const fixMedia = (p) => {
+  p.image = fixPath(p.image); checkFile(p.image, p.slug);
+  if (Array.isArray(p.gallery)) p.gallery = p.gallery.map(fixPath).filter(Boolean), p.gallery.forEach((g) => checkFile(g, p.slug));
+  if (Array.isArray(p.attachments)) p.attachments.forEach((a) => { a.file = fixPath(a.file); checkFile(a.file, p.slug); });
+  return p;
+};
+const posts = readDir('objave').map(fixMedia).sort((a, b) => b.date.localeCompare(a.date) || String(b.time || '').localeCompare(String(a.time || '')) || b.slug.localeCompare(a.slug));
 const odsjeci = readJson('odsjeci.json');
 const skloniste = readJson('skloniste.json');
 const clanstvo = readJson('clanstvo.json');
